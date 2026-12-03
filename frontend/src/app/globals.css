@@ -10,6 +10,7 @@
 
   --color-surface: #f0f0f0;
   --color-surface-muted: #f2f0f1;
+  --color-product: #f0eeed;
   --color-muted: rgb(0 0 0 / 0.6);
   --color-line: rgb(0 0 0 / 0.1);
   --color-sale: #ff3333;
@@ -25,6 +26,43 @@
   max-width: calc(1240px + 2rem);
   margin-inline: auto;
   padding-inline: 1rem;
+}
+
+/* Hides the scrollbar of sideways-scrolling rows that have their own arrow buttons */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+  Two range inputs stacked on top of each other make one slider with two handles.
+  The tracks ignore the mouse so that both handles can be dragged.
+*/
+@utility range-handle {
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: black;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 9999px;
+    background: black;
+    cursor: pointer;
+    pointer-events: auto;
+  }
 }
 
 body {

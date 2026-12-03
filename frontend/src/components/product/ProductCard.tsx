@@ -8,7 +8,7 @@ import type { ProductSummary } from "@/types/product";
 export default function ProductCard({ product }: { product: ProductSummary }) {
   return (
     <Link href={`/product/${product.slug}`} className="group flex flex-col gap-2.5 lg:gap-4">
-      <div className="relative aspect-square overflow-hidden rounded-card bg-surface-muted">
+      <div className="relative aspect-square overflow-hidden rounded-card bg-product">
         <Image
           src={product.imageUrl}
           alt={product.name}
