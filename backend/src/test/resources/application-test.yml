@@ -1,0 +1,6 @@
+# Used by the tests (@ActiveProfiles("test")). Only the values that differ from
+# application.yml are listed. Tests get their own database, so data created while
+# trying the API by hand (e.g. in Postman) never changes test results.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/shopco_test}

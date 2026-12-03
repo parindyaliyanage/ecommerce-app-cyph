@@ -1,0 +1,15 @@
+package com.shopco.cart.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+/**
+ * Body of POST /api/carts/{cartId}/items ("Add to Cart" on the product page).
+ */
+public record AddCartItemRequest(
+        @NotNull Long productId,
+        @NotNull Long colorId,
+        @NotNull Long sizeId,
+        @NotNull @Min(1) @Max(99) Integer quantity) {
+}

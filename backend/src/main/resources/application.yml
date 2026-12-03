@@ -25,6 +25,9 @@ server:
   port: ${PORT:8080}
 
 app:
+  pricing:
+    # Flat delivery fee added to every non-empty cart
+    delivery-fee: 15.00
   cors:
     # The Next.js frontend that is allowed to call this API from the browser
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
