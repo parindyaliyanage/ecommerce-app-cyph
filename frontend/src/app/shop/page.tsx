@@ -64,9 +64,9 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
           {products.content.length > 0 ? (
             <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-9">
-              {products.content.map((product) => (
+              {products.content.map((product, index) => (
                 <li key={product.id}>
-                  <ProductCard product={product} />
+                  <ProductCard product={product} eager={index < 3} />
                 </li>
               ))}
             </ul>

@@ -1,6 +1,11 @@
 import type { ApiErrorBody, FieldError } from "@/types/common";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api";
+// The browser always uses the public URL. The Next.js server can be given a different
+// address with API_INTERNAL_URL (in Docker it reaches the backend by its service name).
+const API_URL =
+  (typeof window === "undefined" ? process.env.API_INTERNAL_URL : undefined) ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:8080/api";
 
 // Thrown for every failed request, so pages and forms can show the backend's message
 export class ApiError extends Error {

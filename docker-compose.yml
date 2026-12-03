@@ -1,0 +1,46 @@
+# Runs the database, backend and frontend together:  docker compose up --build
+# Frontend: http://localhost:3000    API: http://localhost:8080/api
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopco
+      POSTGRES_USER: shopco
+      POSTGRES_PASSWORD: shopco
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # The backend waits until the database accepts connections
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopco -d shopco"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/shopco
+      CORS_ALLOWED_ORIGINS: http://localhost:${FRONTEND_PORT:-3000}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Used by the browser, which reaches the backend through the published port
+        NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8080}/api
+    environment:
+      # Used by the Next.js server, which reaches the backend inside the Docker network
+      API_INTERNAL_URL: http://backend:8080/api
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
