@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { addCartItem, createCart, getCart } from "@/lib/api/cart";
+import { addCartItem, applyPromoCode, createCart, getCart, removeCartItem, updateCartItem } from "@/lib/api/cart";
 import { ApiError } from "@/lib/api/client";
 import type { AddCartItemRequest, Cart } from "@/types/cart";
 
@@ -12,6 +12,9 @@ type CartContextValue = {
   cart: Cart | null;
   loading: boolean;
   addItem: (item: AddCartItemRequest) => Promise<void>;
+  updateQuantity: (itemId: number, quantity: number) => Promise<void>;
+  removeItem: (itemId: number) => Promise<void>;
+  applyPromo: (code: string) => Promise<void>;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -59,7 +62,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  return <CartContext.Provider value={{ cart, loading, addItem }}>{children}</CartContext.Provider>;
+  // The cart page only shows these actions when a cart exists
+  function requireCartId(): string {
+    if (!cart) throw new Error("There is no cart yet");
+    return cart.id;
+  }
+
+  // Each call returns the whole updated cart, including the new totals from the backend
+  async function updateQuantity(itemId: number, quantity: number) {
+    setCart(await updateCartItem(requireCartId(), itemId, quantity));
+  }
+
+  async function removeItem(itemId: number) {
+    setCart(await removeCartItem(requireCartId(), itemId));
+  }
+
+  async function applyPromo(code: string) {
+    setCart(await applyPromoCode(requireCartId(), code));
+  }
+
+  return (
+    <CartContext.Provider value={{ cart, loading, addItem, updateQuantity, removeItem, applyPromo }}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart(): CartContextValue {
