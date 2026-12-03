@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: shopco-backend
+
+  # Database connection. Values can be overridden with environment variables.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopco}
+    username: ${DB_USERNAME:shopco}
+    password: ${DB_PASSWORD:shopco}
+
+  jpa:
+    # Flyway owns the schema, Hibernate only checks that entities match it
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+
+app:
+  cors:
+    # The Next.js frontend that is allowed to call this API from the browser
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
