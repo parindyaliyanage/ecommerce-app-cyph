@@ -13,6 +13,10 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        # Loads lazy collections (images, colors, sizes) for many products in one query instead of one per product
+        default_batch_fetch_size: 50
 
   flyway:
     locations: classpath:db/migration
