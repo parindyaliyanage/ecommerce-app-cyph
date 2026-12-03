@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState, useTransition } from "react";
-import { CheckIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, FilterIcon } from "@/components/icons";
+import { ChevronDownIcon, ChevronRightIcon, CloseIcon, FilterIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import ChoicePill from "@/components/ui/ChoicePill";
+import ColorSwatch from "@/components/ui/ColorSwatch";
 import { buildShopHref } from "@/lib/shopUrl";
 import type { FilterOptions, ProductFilter } from "@/types/product";
 import PriceRangeSlider, { type PriceRange } from "./PriceRangeSlider";
@@ -17,12 +19,6 @@ type FilterPanelProps = {
 
 function toggle(values: string[], value: string): string[] {
   return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
-}
-
-// White check on dark colors, black check on light colors such as White and Yellow
-function isLightColor(hex: string): boolean {
-  const [r, g, b] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b > 186;
 }
 
 // A collapsible section using the native <details> element, open by default
@@ -108,48 +104,28 @@ export default function FilterPanel({ options, filter, onClose }: FilterPanelPro
 
       <FilterSection title="Colors">
         <div className="flex flex-wrap gap-4">
-          {options.colors.map((color) => {
-            const selected = colors.includes(color.name);
-            return (
-              <button
-                key={color.id}
-                type="button"
-                onClick={() => setColors(toggle(colors, color.name))}
-                aria-pressed={selected}
-                aria-label={color.name}
-                title={color.name}
-                style={{ backgroundColor: color.hexCode }}
-                className="flex size-9 items-center justify-center rounded-full border border-line"
-              >
-                {selected && (
-                  <CheckIcon
-                    width={16}
-                    height={16}
-                    className={isLightColor(color.hexCode) ? "text-black" : "text-white"}
-                  />
-                )}
-              </button>
-            );
-          })}
+          {options.colors.map((color) => (
+            <ColorSwatch
+              key={color.id}
+              color={color}
+              selected={colors.includes(color.name)}
+              onClick={() => setColors(toggle(colors, color.name))}
+            />
+          ))}
         </div>
       </FilterSection>
 
       <FilterSection title="Size">
         <div className="flex flex-wrap gap-2">
-          {options.sizes.map((size) => {
-            const selected = sizes.includes(size.name);
-            return (
-              <button
-                key={size.id}
-                type="button"
-                onClick={() => setSizes(toggle(sizes, size.name))}
-                aria-pressed={selected}
-                className={`rounded-full px-5 py-2.5 text-sm ${selected ? "bg-black text-white" : "bg-surface text-muted"}`}
-              >
-                {size.name}
-              </button>
-            );
-          })}
+          {options.sizes.map((size) => (
+            <ChoicePill
+              key={size.id}
+              selected={sizes.includes(size.name)}
+              onClick={() => setSizes(toggle(sizes, size.name))}
+            >
+              {size.name}
+            </ChoicePill>
+          ))}
         </div>
       </FilterSection>
 

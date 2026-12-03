@@ -3,6 +3,7 @@ import { Archivo_Black, Plus_Jakarta_Sans } from "next/font/google";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 // Free replacements for the design fonts: Integral CF (headings) and Satoshi (body)
@@ -26,10 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <AnnouncementBar />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartProvider>
+          <AnnouncementBar />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
